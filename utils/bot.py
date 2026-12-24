@@ -4,7 +4,7 @@ import discord
 import ezcord
 from discord import app_commands
 from discord.ext import commands
-from discord_i18n import I18n, I18nTranslator, t
+from discord_i18n import I18n, I18nTranslator, apply_patches
 
 from utils import env
 
@@ -24,6 +24,7 @@ class Bot(ezcord.Bot):
             allowed_installs=app_commands.AppInstallationType(guild=True),
         )
         self.i18n = I18n(lang_dir=LANG_DIR, fallback="en")
+        apply_patches()  # Translates keys in messages, embeds and views
         self.tree.on_error = self.on_app_command_error
 
         self.load_cogs()
@@ -45,7 +46,7 @@ class Bot(ezcord.Bot):
         # EzCord only handles the cooldown error of prefix commands
         if isinstance(error, app_commands.CommandOnCooldown):
             seconds = f"{error.retry_after:.0f}"
-            await ezcord.emb.error(interaction, t(interaction, "general.cooldown", seconds=seconds))
+            await ezcord.emb.error(interaction, "general.cooldown", seconds=seconds)
             return
 
         await self._error_event(interaction, error)

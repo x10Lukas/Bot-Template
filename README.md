@@ -39,13 +39,20 @@ Discord client if they are missing.
 
 ## Translations
 
-Translations use [dpy-i18n](https://github.com/x10Lukas/dpy-i18n). Use `t()` to send a text in the
-language of the user. The key is the path in `lang/<language>.yaml`:
+Translations use [dpy-i18n](https://github.com/x10Lukas/dpy-i18n). Keys in messages, embeds, button
+labels and select placeholders are translated to the language of the user when you respond to an
+interaction. The key is the path in `lang/<language>.yaml`, other arguments are used as variables:
+
+```py
+await interaction.response.send_message("general.cooldown", seconds=5)
+```
+
+Use `t()` if you need the text itself:
 
 ```py
 from discord_i18n import t
 
-await interaction.response.send_message(t(interaction, "general.cooldown", seconds=5))
+text = t(interaction, "general.cooldown", seconds=5)
 ```
 
 Command names and descriptions are translated with `lang/commands/<language>.yaml`. Use the key as
