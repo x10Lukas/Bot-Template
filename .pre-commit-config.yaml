@@ -1,0 +1,45 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.8
+    hooks:
+      - id: ruff-check
+      - id: ruff-format
+
+  # The official ty hook needs a pyproject.toml to find the dependencies, so they are listed here.
+  # Keep the versions in sync with requirements.txt and requirements-dev.txt.
+  - repo: local
+    hooks:
+      - id: ty-check
+        name: ty-check
+        language: python
+        entry: ty check
+        types_or: [ python, pyi ]
+        pass_filenames: false
+        additional_dependencies:
+          - ty==1.5.0
+          - discord.py==2.7.1
+          - ezcord==0.8.0
+
+  - repo: https://github.com/DanielNoord/pydocstringformatter
+    rev: v1.0.1
+    hooks:
+      - id: pydocstringformatter
+        args:
+          [
+            --style=numpydoc,
+            --no-numpydoc-name-type-spacing,
+            --max-line-length=100,
+            --linewrap-full-docstring
+          ]
+
+  - repo: https://github.com/CookieAppTeam/bot-formatter
+    rev: v0.1.3
+    hooks:
+      - id: bot-formatter
+        args: [--lib=dpy, --lang-dir=lang]

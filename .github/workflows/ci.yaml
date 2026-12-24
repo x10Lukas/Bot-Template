@@ -1,0 +1,35 @@
+name: CI
+
+on: [ push, pull_request ]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: [ "3.12", "3.13", "3.14" ]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: requirements*.txt
+
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Lint
+        run: prek run --all-files --show-diff-on-failure
+
+      # Loads all cogs like on startup, but without logging in and syncing the commands
+      - name: Load the bot
+        run: python -c "import asyncio, ezcord, main; asyncio.run(ezcord.Bot.setup_hook(main.bot))"

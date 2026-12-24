@@ -1,0 +1,4 @@
+general:
+  "yes": Ja
+  "no": Nein
+  cooldown: Bitte warte noch {seconds} Sekunden.

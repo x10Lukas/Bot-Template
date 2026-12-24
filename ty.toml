@@ -1,0 +1,22 @@
+[environment]
+python-version = "3.12"
+
+[terminal]
+error-on-warning = false
+
+[rules]
+import-not-found = "ignore"
+missing-attribute = "ignore"
+missing-union-attribute = "ignore"
+invalid-argument-type = "ignore"
+unsupported-base = "ignore"
+invalid-assignment = "ignore"
+no-matching-overload = "ignore"
+not-iterable = "ignore"
+
+# select classes
+not-subscriptable = "ignore"
+unsupported-operator = "ignore"
+
+# warns
+deprecated = "warn"

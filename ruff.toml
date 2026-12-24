@@ -1,0 +1,61 @@
+# For a full list of rules, go to https://docs.astral.sh/ruff/rules/
+
+line-length = 100
+target-version = "py312"
+fix = true
+
+[lint]
+extend-select = [
+    "A",
+    "ANN001",
+    "ARG",
+    "ASYNC",
+    "B007",
+    "C4",
+    "D2",
+    "D4",
+    "DTZ",
+    "E",
+    "F",
+    "FAST",
+    "FBT003",
+    "FLY",
+    "FURB",
+    "I",
+    "ISC",
+    "N",
+    "PIE",
+    "PT",
+    "RET501",
+    "RUF",
+    "SLF",
+    "T20",
+    "UP",
+    "W",
+]
+
+ignore = [
+    # Docstrings - https://docs.astral.sh/ruff/rules/#pydocstyle-d
+    "D202",
+    "D205",
+    "D401",
+    # Async - https://docs.astral.sh/ruff/rules/#flake8-async-async
+    "ASYNC240",
+    "ASYNC109",
+    # RUF - https://docs.astral.sh/ruff/rules/#ruff-specific-rules-ruf
+    "RUF001",
+    "RUF005",
+    "RUF006",
+    "RUF012",
+    "RUF015",
+
+]
+
+[lint.per-file-ignores]
+"__init__.py" = ["F401"]  # https://docs.astral.sh/ruff/rules/#pyflakes-f
+
+[lint.pydocstyle]
+convention = "numpy"
+
+[lint.flake8-self]
+ignore-names = ["_error_event", "_get_state", "_raw_data"]
