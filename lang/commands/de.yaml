@@ -1,2 +1,1 @@
-ping:
-  description: Zeigt die Latenz des Bots
+ping_description: Zeigt die Latenz des Bots

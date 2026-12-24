@@ -1,10 +1,14 @@
+from pathlib import Path
+
 import discord
 import ezcord
 from discord import app_commands
 from discord.ext import commands
+from discord_i18n import I18n, I18nTranslator, t
 
 from utils import env
-from utils.i18n import CommandTranslator, t
+
+LANG_DIR = Path(__file__).parent.parent / "lang"
 
 
 class Bot(ezcord.Bot):
@@ -19,6 +23,7 @@ class Bot(ezcord.Bot):
             allowed_contexts=app_commands.AppCommandContext(guild=True),
             allowed_installs=app_commands.AppInstallationType(guild=True),
         )
+        self.i18n = I18n(lang_dir=LANG_DIR, fallback="en")
         self.tree.on_error = self.on_app_command_error
 
         self.load_cogs()
@@ -31,7 +36,7 @@ class Bot(ezcord.Bot):
 
     async def setup_hook(self):
         await super().setup_hook()  # Loads the cogs
-        await self.tree.set_translator(CommandTranslator())
+        await self.tree.set_translator(I18nTranslator())
         await self.tree.sync()
 
     async def on_app_command_error(
